@@ -26,6 +26,17 @@ const{erro,data=[],isLoading,isError}=useQuery({
   })
 
   console.log(data);
+
+  const handlepayment=async(food)=>{
+
+    const result=await axiosinstance.post('/my-payment',food)
+
+    window.location.href=result.data.url
+    
+
+
+  }
+
   
   return (
 
@@ -50,7 +61,7 @@ const{erro,data=[],isLoading,isError}=useQuery({
           <p>{food.description}</p>
           <p>${food.price}</p>
             <div className="card-actions justify-end">
-              <button className="btn btn-primary">Buy Now</button>
+              <button onClick={()=>handlepayment(food)} className="btn btn-primary">Buy Now</button>
             </div>
           </div>
         </div>
